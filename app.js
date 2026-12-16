@@ -28,6 +28,11 @@
     return m + ':' + (s < 10 ? '0' + s : s);
   }
 
+  function ytId(u) {
+    var m = /(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/.exec(u || '');
+    return m ? m[1] : '';
+  }
+
   function cardFor(it) {
     var art = document.createElement('article');
     art.className = 'card';
@@ -39,12 +44,29 @@
     if (it.p) bits.push(it.p);
     else if (it.mb) bits.push(it.mb + ' ميجا');
     sub.textContent = bits.join(' · ');
-    var au = document.createElement('audio');
-    au.controls = true; au.preload = 'none'; au.src = it.u;
-    var dl = document.createElement('a');
-    dl.className = 'dl'; dl.href = it.u; dl.textContent = 'تنزيل الملف';
-    dl.setAttribute('download', 'الشيخ ' + it.s + ' — ' + it.q + '.mp3');
-    art.appendChild(h3); art.appendChild(sub); art.appendChild(au); art.appendChild(dl);
+    art.appendChild(h3); art.appendChild(sub);
+    if (it.yt || /youtu\.?be/.test(it.u || '')) {
+      var fr = document.createElement('iframe');
+      fr.className = 'yt';
+      fr.src = 'https://www.youtube-nocookie.com/embed/' + ytId(it.u);
+      fr.loading = 'lazy';
+      fr.allowFullscreen = true;
+      fr.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      fr.setAttribute('title', 'الشيخ ' + it.s + ' — ' + it.q);
+      fr.style.width = '100%'; fr.style.aspectRatio = '16 / 9'; fr.style.border = '0';
+      fr.style.borderRadius = '12px'; fr.style.marginBottom = '10px'; fr.style.display = 'block';
+      var yl = document.createElement('a');
+      yl.className = 'dl'; yl.href = it.u; yl.target = '_blank'; yl.rel = 'noopener';
+      yl.textContent = 'فتح على يوتيوب';
+      art.appendChild(fr); art.appendChild(yl);
+    } else {
+      var au = document.createElement('audio');
+      au.controls = true; au.preload = 'none'; au.src = it.u;
+      var dl = document.createElement('a');
+      dl.className = 'dl'; dl.href = it.u; dl.textContent = 'تنزيل الملف';
+      dl.setAttribute('download', 'الشيخ ' + it.s + ' — ' + it.q + '.mp3');
+      art.appendChild(au); art.appendChild(dl);
+    }
     art.dataset.sh = norm(it.s);
     art.dataset.q = norm(it.q + ' ' + (it.p || ''));
     art.dataset.key = compact(it.s + ' ' + it.q + ' ' + (it.p || ''));
