@@ -73,6 +73,7 @@
       var au = c.querySelector('audio');
       if (au) { var s = au.getAttribute('src'); if (s) seen[decodeURIComponent(s)] = 1; }
     });
+    items = items.filter(function (it) { return it && it.u && it.s && it.q && it.d; });
     items.forEach(function (it) {
       var k = decodeURIComponent(it.u);
       if (seen[k]) return;
@@ -165,7 +166,7 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
 
-  fetch('recitations.json', { cache: 'no-cache' })
+  fetch('recitations.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) { items = data; render(); })
     .catch(function () { render(); });
