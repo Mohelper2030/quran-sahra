@@ -4,7 +4,6 @@
   var clearQ = document.getElementById('clearQ');
   var filterBtn = document.getElementById('filterBtn');
   var chips = document.getElementById('chips');
-  var countEl = document.getElementById('count');
   var emptyEl = document.getElementById('empty');
   var sheet = document.getElementById('sheet');
   var sheetBd = document.getElementById('sheetBd');
@@ -101,14 +100,13 @@
     listEl.innerHTML = '';
     var all = document.createElement('li');
     all.dataset.sh = '';
-    all.innerHTML = '<span>كل الشيوخ</span><span class="n">' + cards.length + '</span>';
+    all.innerHTML = '<span>كل الشيوخ</span>';
     listEl.appendChild(all);
     arr.forEach(function (x) {
       var li = document.createElement('li');
       li.dataset.sh = x.key;
-      li.innerHTML = '<span></span><span class="n"></span>';
+      li.innerHTML = '<span></span>';
       li.firstChild.textContent = x.name;
-      li.lastChild.textContent = x.n;
       listEl.appendChild(li);
     });
   }
@@ -126,7 +124,6 @@
       c.style.display = on ? '' : 'none';
       if (on) shown++;
     });
-    countEl.textContent = shown + ' تلاوة';
     emptyEl.hidden = shown !== 0;
     clearQ.classList.toggle('on', qEl.value.length > 0);
     filterBtn.classList.toggle('on', !!activeSheikh);
