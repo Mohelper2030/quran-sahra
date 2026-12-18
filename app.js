@@ -95,6 +95,14 @@
       if (au) { var s = au.getAttribute('src'); if (s) seen[decodeURIComponent(s)] = 1; }
     });
     items = items.filter(function (it) { return it && it.u && it.s && it.q && it.d; });
+    // Fixed order: newest first by added date, ties broken by stable insertion seq.
+    items.sort(function (a, b) {
+      var da = a.added || '', db = b.added || '';
+      if (da !== db) return da > db ? -1 : 1;
+      var sa = (typeof a.seq === 'number' ? a.seq : 0), sb = (typeof b.seq === 'number' ? b.seq : 0);
+      if (sa !== sb) return sa - sb;
+      return 0;
+    });
     items.forEach(function (it) {
       var k = decodeURIComponent(it.u);
       if (seen[k]) return;
